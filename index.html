@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Registration</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background-color: #f2f2f2;
+}
+
+.container{
+    width:350px;
+    margin:100px auto;
+    background:white;
+    padding:25px;
+    border-radius:8px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:8px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:4px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#007BFF;
+    color:white;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>User Registration</h2>
+
+<form id="regForm">
+
+<label>Name</label>
+<input type="text" id="name" required>
+
+<label>Email</label>
+<input type="email" id="email" required>
+
+<label>Password</label>
+<input type="password" id="password" required>
+
+<button type="submit">Register</button>
+
+</form>
+
+</div>
+
+<script>
+
+document.getElementById("regForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+
+let user={
+name:name,
+email:email,
+password:password
+};
+
+let users=JSON.parse(localStorage.getItem("users"))||[];
+users.push(user);
+localStorage.setItem("users",JSON.stringify(users));
+
+/* AJAX POST */
+
+let xhr=new XMLHttpRequest();
+xhr.open("POST","https://jsonplaceholder.typicode.com/posts",true);
+xhr.setRequestHeader("Content-Type","application/json");
+
+xhr.send(JSON.stringify(user));
+
+window.location.href="list.html";
+
+});
+
+</script>
+
+</body>
+</html>
